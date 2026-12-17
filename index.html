@@ -190,15 +190,23 @@
   <section id="graduate-projects">
     <h2>Graduate Projects</h2>
 
-    <article id="medical-imaging">
-      <h3>Left Ventricular Segmentation in Echocardiography</h3>
+    <article id="directed-research">
+      <h3>Directed Research on Synchronous-Machine Fault Clearing</h3>
+      <p><strong>Supervisor</strong> &middot; Dr. Juri Jatskevich</p>
       <p>
-        Left ventricular volumes and ejection fraction were estimated from apical two- and four-chamber ultrasound views using Simpson’s biplane method. Estimates from U-Net segmentation masks were compared with estimates from expert masks on 50 CAMUS test cases.
+        Full-order and reduced-order synchronous-machine models will be developed in MATLAB/Simulink to study how damping and braking torque affect the critical fault-clearing time and angle in generating and motoring modes. A modified equal-area criterion that accounts for these effects will be developed and compared with detailed fault simulations.
       </p>
       <figure>
-        <img src="assets/graduate-projects/ventricular-masks.png" width="1100" height="474" alt="Illustrated two- and four-chamber ventricular masks with measurement lines across each cavity" loading="lazy" />
-        <figcaption>Illustrative ventricular masks and disk diameters used by Simpson’s biplane method.</figcaption>
+        <img src="assets/graduate-projects/fault-clearing-research-plan.png" width="1100" height="432" alt="Planned comparison of synchronous-machine fault simulations and equal-area estimates of critical clearing angle and time" loading="lazy" />
+        <figcaption>Planned comparison of simulated and analytical fault-clearing limits.</figcaption>
       </figure>
+      <button type="button" class="toggle-btn" aria-controls="directed-research-gallery" aria-expanded="false" onclick="toggleVisibility('directed-research-gallery', this)">Show Gallery</button>
+      <div id="directed-research-gallery" class="hidden">
+        <figure>
+          <img src="assets/graduate-projects/terminal-fault-test-plan.png" width="1100" height="252" alt="Planned terminal-fault test from pre-fault steady state to a varied fault duration and a post-fault rotor angle recovery check" loading="lazy" />
+          <figcaption>Planned fault sequence for each generating and motoring case.</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article id="arc-grid-forming-converter">
@@ -210,17 +218,17 @@
         <a href="assets/graduate-projects/arc-motor-response.png"><img src="assets/graduate-projects/arc-motor-response.png" width="1880" height="1120" alt="Simulated speed and terminal voltage of a 50 hp induction motor with ARC on and off during connection and disconnection of a 30 kW load" loading="lazy" /></a>
         <figcaption>Simulated 50 hp induction motor speed and terminal voltage with ARC on and off as a 30 kW load is switched in and out.</figcaption>
       </figure>
-    </article>
-
-    <article id="adc-dac">
-      <h3>10-bit ADC and R–2R DAC</h3>
-      <p>
-        A 10-bit analog-to-digital converter and an R–2R digital-to-analog converter were characterized in Cadence Virtuoso with Ali Salehi Najafabadi. Simulations examined sine-wave reconstruction, quantization, and the effect of output loading on the ladder’s gain and settling time.
-      </p>
-      <figure>
-        <a href="assets/graduate-projects/adc-dac-schematic.png"><img src="assets/graduate-projects/adc-dac-schematic.png" width="770" height="460" alt="Cadence testbench schematic with a sine source, a 10-bit ADC, and a DAC connected through ten digital lines" loading="lazy" /></a>
-        <figcaption>Cadence Virtuoso schematic of the 10-bit ADC-to-DAC reconstruction testbench.</figcaption>
-      </figure>
+      <button type="button" class="toggle-btn" aria-controls="arc-gallery" aria-expanded="false" onclick="toggleVisibility('arc-gallery', this)">Show Gallery</button>
+      <div id="arc-gallery" class="hidden">
+        <figure>
+          <a href="assets/graduate-projects/arc-converter-motor-model.png"><img src="assets/graduate-projects/arc-converter-motor-model.png" width="3683" height="1578" alt="Full Simulink switching model with grid-following and grid-forming converters, a shared DC link, and a 50 hp induction motor" loading="lazy" /></a>
+          <figcaption>Full Simulink switching model with the 50 hp induction motor connected to the grid-forming converter’s load bus.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/graduate-projects/arc-voltage-control.png"><img src="assets/graduate-projects/arc-voltage-control.png" width="2122" height="1289" alt="Simulink voltage controller with the angle restoration corrections highlighted in purple" loading="lazy" /></a>
+          <figcaption>ARC corrections applied to the converter’s voltage references before the outer voltage PI loops.</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article id="bldc-motor-drive">
@@ -232,18 +240,49 @@
         <img src="assets/graduate-projects/bldc-drive-plan.png" width="1100" height="412" alt="Planned test bench with a 12-volt supply, three-phase inverter, and BLDC motor, alongside a Simulink comparison path" loading="lazy" />
         <figcaption>Planned drive setup and comparison with the Simulink model.</figcaption>
       </figure>
+      <button type="button" class="toggle-btn" aria-controls="bldc-gallery" aria-expanded="false" onclick="toggleVisibility('bldc-gallery', this)">Show Gallery</button>
+      <div id="bldc-gallery" class="hidden">
+        <figure>
+          <a href="assets/graduate-projects/bldc-simulink-reference.png"><img src="assets/graduate-projects/bldc-simulink-reference.png" width="2780" height="1436" alt="Reference BLDC Simulink model showing Hall commutation, an inverter, machine dynamics, and outputs for current, speed, and torque" loading="lazy" /></a>
+          <figcaption>Simulink reference for the planned drive model, from the <a href="https://dr-ruby.github.io/electrical-machines/bldc.html">Electrical Machines and Drives website</a>.</figcaption>
+        </figure>
+      </div>
     </article>
 
-    <article id="directed-research">
-      <h3>Directed Research on Synchronous-Machine Fault Clearing</h3>
-      <p><strong>Supervisor</strong> &middot; Dr. Juri Jatskevich</p>
+    <article id="adc-dac">
+      <h3>10-bit ADC and R–2R DAC</h3>
       <p>
-        Full-order and reduced-order synchronous-machine models will be developed in MATLAB/Simulink to study how damping and braking torque affect the critical fault-clearing time and angle in generating and motoring modes. A modified equal-area criterion that accounts for these effects will be developed and compared with detailed fault simulations.
+        A 10-bit analog-to-digital converter and an R–2R digital-to-analog converter were characterized in Cadence Virtuoso with Ali Salehi Najafabadi. Simulations examined sine-wave reconstruction, quantization, and the effect of output loading on the ladder’s gain and settling time.
       </p>
       <figure>
-        <img src="assets/graduate-projects/fault-clearing-research-plan.png" width="1100" height="432" alt="Planned comparison of synchronous-machine fault simulations and equal-area estimates of critical clearing angle and time" loading="lazy" />
-        <figcaption>Planned comparison of simulated and analytical fault-clearing limits.</figcaption>
+        <a href="assets/graduate-projects/adc-dac-schematic.png"><img src="assets/graduate-projects/adc-dac-schematic.png" width="770" height="460" alt="Cadence testbench schematic with a sine source, a 10-bit ADC, and a DAC connected through ten digital lines" loading="lazy" /></a>
+        <figcaption>Cadence Virtuoso schematic of the 10-bit ADC-to-DAC reconstruction testbench.</figcaption>
       </figure>
+      <button type="button" class="toggle-btn" aria-controls="adc-dac-gallery" aria-expanded="false" onclick="toggleVisibility('adc-dac-gallery', this)">Show Gallery</button>
+      <div id="adc-dac-gallery" class="hidden">
+        <figure>
+          <img src="assets/graduate-projects/adc-dac-waveforms.png" width="1950" height="724" alt="Plot comparing the two-megahertz input sine with the reconstructed DAC output" loading="lazy" />
+          <figcaption>Simulated input sine and reconstructed DAC output.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="medical-imaging">
+      <h3>Left Ventricular Segmentation in Echocardiography</h3>
+      <p>
+        Left ventricular volumes and ejection fraction were estimated from apical two- and four-chamber ultrasound views using Simpson’s biplane method. Estimates from U-Net segmentation masks were compared with estimates from expert masks on 50 CAMUS test cases.
+      </p>
+      <figure>
+        <img src="assets/graduate-projects/ventricular-masks.png" width="1100" height="474" alt="Illustrated two- and four-chamber ventricular masks with measurement lines across each cavity" loading="lazy" />
+        <figcaption>Illustrative ventricular masks and disk diameters used by Simpson’s biplane method.</figcaption>
+      </figure>
+      <button type="button" class="toggle-btn" aria-controls="medical-imaging-gallery" aria-expanded="false" onclick="toggleVisibility('medical-imaging-gallery', this)">Show Gallery</button>
+      <div id="medical-imaging-gallery" class="hidden">
+        <figure>
+          <a href="assets/graduate-projects/ejection-fraction-agreement.png"><img src="assets/graduate-projects/ejection-fraction-agreement.png" width="3420" height="1470" alt="Scatter and Bland–Altman plots comparing ejection fraction from expert and U-Net masks on 50 CAMUS test cases" loading="lazy" /></a>
+          <figcaption>Ejection fraction agreement on the <a href="https://doi.org/10.1109/TMI.2019.2900516">CAMUS dataset (Leclerc et al.)</a>.</figcaption>
+        </figure>
+      </div>
     </article>
   </section>
 
@@ -448,9 +487,13 @@ Served as the Physical Structure Design Engineer for a desert-terrain competitio
   </footer>
 
   <script>
-    function toggleVisibility(id) {
+    function toggleVisibility(id, button) {
       const element = document.getElementById(id);
-      element.classList.toggle("hidden");
+      const hidden = element.classList.toggle("hidden");
+      if (button) {
+        button.setAttribute("aria-expanded", String(!hidden));
+        button.textContent = hidden ? "Show Gallery" : "Hide Gallery";
+      }
     }
   </script>
 </body>
