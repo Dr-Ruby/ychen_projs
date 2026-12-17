@@ -32,7 +32,7 @@
     }
 
     .header-content img {
-      max-width: 450px;
+      max-width: min(450px, 100%);
       height: auto;
       border-radius: 0;
       background: none;
@@ -49,7 +49,8 @@
     }
 
     nav a {
-      margin: 0 1.5rem;
+      display: inline-block;
+      margin: 0.15rem clamp(0.45rem, 3vw, 1.5rem);
       text-decoration: none;
       color: #d9b3ff;
       font-weight: bold;
@@ -77,6 +78,7 @@
       padding: 2rem;
       margin: 2rem auto;
       max-width: 900px;
+      scroll-margin-top: 6rem;
       background: #ffffff;
       color: #222;
       border-radius: 12px;
@@ -119,6 +121,16 @@
       display: none;
     }
 
+    #graduate-projects figure {
+      margin: 0 0 1rem;
+    }
+
+    #graduate-projects figure img {
+      display: block;
+      height: auto;
+      margin-bottom: 0.5rem;
+    }
+
     a {
       color: #561de2;
     }
@@ -129,6 +141,7 @@
     }
 
     footer {
+      box-sizing: border-box;
       text-align: center;
       padding: 1rem;
       background-color: #3b0066;
@@ -152,6 +165,7 @@
   <nav>
     <a href="#home">Home</a>
     <a href="#projects">Projects</a>
+    <a href="#graduate-projects">Graduate Projects</a>
     <a href="#about">About</a>
   </nav>
 
@@ -159,7 +173,7 @@
   <h2>Introduction</h2>
 
   <p>
-    I am <strong>Yizuo Chen</strong>. The following are selected projects completed during my undergraduate studies. For further details or inquiries, please don’t hesitate to reach out via the email address listed below.
+    I am <strong>Yizuo Chen</strong>. This portfolio presents selected projects from my undergraduate and graduate studies. For further details or inquiries, please don’t hesitate to reach out via the email address listed below.
   </p>
 
 
@@ -214,6 +228,7 @@
     adaptive behavioral control, and patient-engagement features for anxiety
     management and procedural comfort.
   </p>
+  <p><strong>Supervisors</strong> &middot; Dr. Craig Hennessey and Dr. Julie Robillard</p>
 </article>
 
   <h2>Engineering Competitions</h2>
@@ -361,6 +376,93 @@ Served as the Physical Structure Design Engineer for a desert-terrain competitio
 </article>
   </section>
 
+  <section id="graduate-projects">
+    <h2>Graduate Projects</h2>
+
+    <article id="medical-imaging">
+      <h3>Left Ventricular Segmentation in Echocardiography (ELEC 523)</h3>
+      <p>
+        Left ventricular volumes and ejection fraction were estimated from apical two- and four-chamber ultrasound views using Simpson’s biplane method. Estimates from U-Net segmentation masks were compared with estimates from expert masks on 50 CAMUS test cases.
+      </p>
+      <button type="button" class="toggle-btn" aria-controls="medical-imaging-media" aria-expanded="false" onclick="toggleVisibility('medical-imaging-media', this)">Show Gallery</button>
+      <div id="medical-imaging-media" class="hidden">
+        <figure>
+          <img src="assets/graduate-projects/ventricular-masks.png" alt="Illustrated two- and four-chamber ventricular masks with measurement lines across each cavity" loading="lazy" />
+          <figcaption>Illustrative ventricular masks and disk diameters used by Simpson’s biplane method.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/graduate-projects/ejection-fraction-agreement.png"><img src="assets/graduate-projects/ejection-fraction-agreement.png" alt="Scatter and Bland–Altman plots comparing ejection fraction from expert and U-Net masks on 50 CAMUS test cases" loading="lazy" /></a>
+          <figcaption>Ejection fraction agreement on the <a href="https://doi.org/10.1109/TMI.2019.2900516">CAMUS dataset (Leclerc et al.)</a>.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="arc-grid-forming-converter">
+      <h3>Angle Restoration Control for Grid-Forming Converters (EECE 577)</h3>
+      <p>
+        In collaboration with Prof. Justin Zhang, angle restoration control (ARC) and conventional droop control were compared in MATLAB/Simulink. Stability and power oscillations were evaluated during grid disturbances and load changes, including a switching-model study with a 50 hp induction motor.
+      </p>
+      <button type="button" class="toggle-btn" aria-controls="arc-media" aria-expanded="false" onclick="toggleVisibility('arc-media', this)">Show Gallery</button>
+      <div id="arc-media" class="hidden">
+        <figure>
+          <a href="assets/graduate-projects/arc-converter-motor-model.png"><img src="assets/graduate-projects/arc-converter-motor-model.png" alt="Full Simulink switching model with grid-following and grid-forming converters, a shared DC link, and a 50 hp induction motor" loading="lazy" /></a>
+          <figcaption>Full switching model with a 50 hp induction motor connected to the grid-forming converter’s load bus.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/graduate-projects/arc-voltage-control.png"><img src="assets/graduate-projects/arc-voltage-control.png" alt="Simulink voltage controller with the angle restoration corrections highlighted in purple" loading="lazy" /></a>
+          <figcaption>ARC corrections applied to the converter’s voltage references before the outer voltage PI loops.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="adc-dac">
+      <h3>10-bit ADC and R–2R DAC (ELEC 501)</h3>
+      <p>
+        A 10-bit analog-to-digital converter and an R–2R digital-to-analog converter were characterized in Cadence Virtuoso with Ali Salehi Najafabadi. Simulations examined sine-wave reconstruction, quantization, and the effect of output loading on the ladder’s gain and settling time.
+      </p>
+      <button type="button" class="toggle-btn" aria-controls="adc-dac-media" aria-expanded="false" onclick="toggleVisibility('adc-dac-media', this)">Show Gallery</button>
+      <div id="adc-dac-media" class="hidden">
+        <figure>
+          <a href="assets/graduate-projects/adc-dac-schematic.png"><img src="assets/graduate-projects/adc-dac-schematic.png" alt="Cadence testbench schematic with a sine source, a 10-bit ADC, and a DAC connected through ten digital lines" loading="lazy" /></a>
+          <figcaption>Cadence Virtuoso schematic of the 10-bit ADC-to-DAC reconstruction testbench.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/graduate-projects/adc-dac-waveforms.png" alt="Plot comparing the two-megahertz input sine with the reconstructed DAC output" loading="lazy" />
+          <figcaption>Simulated input sine and reconstructed output.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="bldc-motor-drive">
+      <h3>Brushless DC Motor Drive (EECE 549)</h3>
+      <p>
+        A 12 V, three-phase inverter will be designed and built using six discrete MOSFETs to drive a brushless DC motor. Bench measurements of motor speed and line current will be compared with MATLAB/Simulink predictions.
+      </p>
+      <button type="button" class="toggle-btn" aria-controls="bldc-media" aria-expanded="false" onclick="toggleVisibility('bldc-media', this)">Show Gallery</button>
+      <div id="bldc-media" class="hidden">
+        <figure>
+          <img src="assets/graduate-projects/bldc-drive-plan.png" alt="Planned test bench with a 12-volt supply, three-phase inverter, and BLDC motor, alongside a Simulink comparison path" loading="lazy" />
+          <figcaption>Planned drive setup and comparison with the Simulink model.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="directed-research">
+      <h3>Directed Research on Synchronous-Machine Fault Clearing (EECE 597)</h3>
+      <p><strong>Supervisor</strong> &middot; Dr. Juri Jatskevich</p>
+      <p>
+        Full-order and reduced-order synchronous-machine models will be developed in MATLAB/Simulink to study how damping and braking torque affect the critical fault-clearing time and angle in generating and motoring modes. A modified equal-area criterion that accounts for these effects will be developed and compared with detailed fault simulations.
+      </p>
+      <button type="button" class="toggle-btn" aria-controls="directed-research-media" aria-expanded="false" onclick="toggleVisibility('directed-research-media', this)">Show Gallery</button>
+      <div id="directed-research-media" class="hidden">
+        <figure>
+          <img src="assets/graduate-projects/fault-clearing-research-plan.png" alt="Planned comparison of synchronous-machine fault simulations and equal-area estimates of critical clearing angle and time" loading="lazy" />
+          <figcaption>Planned comparison of simulated and analytical fault-clearing limits.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
   <section id="about">
     <h2>About</h2>
     <p>
@@ -373,9 +475,13 @@ Served as the Physical Structure Design Engineer for a desert-terrain competitio
   </footer>
 
   <script>
-    function toggleVisibility(id) {
+    function toggleVisibility(id, button) {
       const element = document.getElementById(id);
-      element.classList.toggle("hidden");
+      const hidden = element.classList.toggle("hidden");
+      if (button) {
+        button.setAttribute("aria-expanded", String(!hidden));
+        button.textContent = hidden ? "Show Gallery" : "Hide Gallery";
+      }
     }
   </script>
 </body>
