@@ -121,11 +121,14 @@
       display: none;
     }
 
-    #graduate-projects figure {
+    #graduate-projects figure,
+    #personal-project figure {
       margin: 0 0 1rem;
     }
 
-    #graduate-projects figure img {
+    #graduate-projects figure img,
+    #personal-project figure img,
+    #personal-project figure video {
       display: block;
       height: auto;
       margin-bottom: 0.5rem;
@@ -165,6 +168,7 @@
   <nav>
     <a href="#home">Home</a>
     <a href="#graduate-projects">Graduate Projects</a>
+    <a href="#personal-project">Personal Project</a>
     <a href="#projects">Projects</a>
     <a href="#about">About</a>
   </nav>
@@ -173,7 +177,7 @@
   <h2>Introduction</h2>
 
   <p>
-    I am <strong>Yizuo Chen</strong>. This portfolio presents selected projects from my undergraduate and graduate studies. For further details or inquiries, please don’t hesitate to reach out via the email address listed below.
+    I am <strong>Yizuo Chen</strong>. This portfolio presents selected personal, undergraduate, and graduate projects. For further details or inquiries, please don’t hesitate to reach out via the email address listed below.
   </p>
 
 
@@ -184,6 +188,7 @@
     Curriculum Vitae: <a href="Yizuo_Chen_CV.pdf" target="_blank"><strong>Yizuo Chen's CV</strong></a><br />
     Resume: <a href="Yizuo_Chen_Resume.pdf" target="_blank" rel="noopener"><strong>Yizuo Chen's Resume (PDF)</strong></a><br />
     Credential: <a href="EIT.pdf" target="_blank"><strong>Engineer-in-Training (EIT)</strong></a><br />
+    <a href="https://dr-ruby.github.io/electrical-machines/"><strong>Electrical Machines and Drives</strong></a><br />
     If you are planning to visit Vancouver: <a href="FINAL_VERSION_Vancouver_Guide_Yizuo_Chen.pdf" target="_blank"><strong>Vancouver Guide :)</strong></a>
   </p>
 </section>
@@ -232,23 +237,6 @@
       </div>
     </article>
 
-    <article id="bldc-motor-drive">
-      <h3>Brushless DC Motor Drive</h3>
-      <p>
-        A 12 V, three-phase inverter will be designed and built using six discrete MOSFETs to drive a brushless DC motor. Bench measurements of motor speed and line current will be compared with MATLAB/Simulink predictions.
-      </p>
-      <figure>
-        <img src="assets/graduate-projects/bldc-drive-plan.png" width="1100" height="412" alt="Planned test bench with a 12-volt supply, three-phase inverter, and BLDC motor, alongside a Simulink comparison path" loading="lazy" />
-        <figcaption>Planned drive setup and comparison with the Simulink model.</figcaption>
-      </figure>
-      <button type="button" class="toggle-btn" aria-controls="bldc-gallery" aria-expanded="false" onclick="toggleVisibility('bldc-gallery', this)">Show Gallery</button>
-      <div id="bldc-gallery" class="hidden">
-        <figure>
-          <a href="assets/graduate-projects/bldc-simulink-reference.png"><img src="assets/graduate-projects/bldc-simulink-reference.png" width="2780" height="1436" alt="Reference BLDC Simulink model showing Hall commutation, an inverter, machine dynamics, and outputs for current, speed, and torque" loading="lazy" /></a>
-          <figcaption>Simulink reference for the planned drive model, from the <a href="https://dr-ruby.github.io/electrical-machines/bldc.html">Electrical Machines and Drives website</a>.</figcaption>
-        </figure>
-      </div>
-    </article>
 
     <article id="adc-dac">
       <h3>10-bit Data Converter Design and Characterization</h3>
@@ -282,6 +270,38 @@
         <figure>
           <a href="assets/graduate-projects/ejection-fraction-agreement.png"><img src="assets/graduate-projects/ejection-fraction-agreement.png" width="3420" height="1470" alt="Scatter and Bland–Altman plots comparing ejection fraction from expert and U-Net masks on 50 CAMUS test cases" loading="lazy" /></a>
           <figcaption>Ejection fraction agreement on the <a href="https://doi.org/10.1109/TMI.2019.2900516">CAMUS dataset (Leclerc et al.)</a>.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="personal-project">
+    <h2>Personal Project</h2>
+
+    <article id="bldc-motor-drive">
+      <h3>12 V Brushless DC Motor Drive</h3>
+      <p>
+        I bench-tested a six-MOSFET inverter with an ESP32-S3 controller, AS5600 rotor-angle feedback, and two phase-current sensors.
+        I simulated the switching circuit in LTspice and designed separate single- and four-motor PCBs in KiCad.
+        The four-motor board uses 24 MOSFETs and four independent controllers and is awaiting fabrication and bench testing.
+      </p>
+      <p><a href="assets/bldc/BLDC-Inverter-Simulation-Report.pdf" target="_blank" rel="noopener"><strong>Design and simulation report (PDF)</strong></a></p>
+      <figure>
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/bldc/bldc-bench-test.jpg" aria-label="Single-motor BLDC breadboard bench demonstration">
+          <source src="assets/bldc/bldc-bench-test.mp4" type="video/mp4" />
+          <a href="assets/bldc/bldc-bench-test.mp4">Download the bench demonstration video</a>
+        </video>
+        <figcaption>The single-motor breadboard prototype, its speed-control interface, and measured phase-current waveforms.</figcaption>
+      </figure>
+      <button type="button" class="toggle-btn" aria-controls="bldc-gallery" aria-expanded="false" onclick="toggleVisibility('bldc-gallery', this)">Show Gallery</button>
+      <div id="bldc-gallery" class="hidden">
+        <figure>
+          <a href="assets/bldc/single-motor-pcb.png"><img src="assets/bldc/single-motor-pcb.png" alt="Single-motor inverter PCB showing the MOSFETs, current sensor terminals, and edge-mounted XIAO" loading="lazy" /></a>
+          <figcaption>Single-motor PCB with the XIAO ESP32-S3 USB-C connector at the board edge.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/bldc/four-motor-pcb.png"><img src="assets/bldc/four-motor-pcb.png" alt="Color KiCad routing view with four separately powered, three-phase motor channels" loading="lazy" /></a>
+          <figcaption>Four-motor PCB routing. Red and blue show the front and back copper layers.</figcaption>
         </figure>
       </div>
     </article>
