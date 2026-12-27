@@ -6,6 +6,8 @@ A personal motor-controls project by Yizuo Chen. A six-switch inverter was simul
 
 [Engineering report](BLDC-Inverter-Simulation-Report.pdf) · [Bench video](bldc-bench-test.mp4) · [Single-motor PCB](single-motor-pcb.png) · [Four-motor PCB](four-motor-pcb.png)
 
+[XIAO firmware guide](firmware/BLDC_Controller/README.md) · [Arduino sketch](firmware/BLDC_Controller/BLDC_Controller.ino)
+
 ## Hardware
 
 | Block | Implementation |
@@ -46,7 +48,8 @@ flowchart LR
 | 100 RPM | 102.7 RPM observed during a timed run |
 | 1,000 RPM | 978.5–1,003.6 RPM after ramp-up in two fixed-rate runs |
 | 1,750 RPM | 1,716.8 RPM observed during a timed desktop-app run |
-| 2,000 RPM | Best completed bench run measured 1,943.3–1,970.2 RPM after ramp-up. A later desktop-app run tripped on a 0.366 A peak and a repeat completed its timer. |
+| 1,900 RPM | 1,883.1–1,901.8 RPM in a 48-second run with smoothed commutation. |
+| 2,000 RPM | 1,979.7–2,001.6 RPM in a 52-second run with smoothed commutation and a 43% PWM ceiling. |
 
-Command generation was verified for every integer target at both allowed duration bounds. Powered validation was performed at selected speeds. Upper-end tracking was intermittent, and operation under load has yet to be validated.
+Command generation was verified for every integer target at both allowed duration bounds. Powered validation covered selected unloaded setpoints. Earlier high-speed trials encountered peak-current trips. The tuned 1,900 and 2,000 RPM runs completed with the same phase-current limits.
 
