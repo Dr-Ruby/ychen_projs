@@ -6,7 +6,7 @@ A personal motor-controls project by Yizuo Chen. A six-switch inverter was simul
 
 [Engineering report](BLDC-Inverter-Simulation-Report.pdf) · [Bench video](bldc-bench-test.mp4) · [Single-motor PCB](single-motor-pcb.png) · [Four-motor PCB](four-motor-pcb.png)
 
-[XIAO firmware guide](firmware/BLDC_Controller/README.md) · [Arduino sketch](firmware/BLDC_Controller/BLDC_Controller.ino)
+[XIAO firmware guide](firmware/BLDC_Controller/README.md) · [Arduino sketch](firmware/BLDC_Controller/BLDC_Controller.ino) · [Windows monitor source and build guide](windows-monitor/README.md)
 
 ## Hardware
 
